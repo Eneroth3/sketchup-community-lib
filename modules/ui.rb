@@ -122,6 +122,7 @@ module LUI
     win = Sketchup.platform == :platform_win
     dir = File.directory?(path)
     path = path.tr("/", "\\").encode("ISO-8859-1") if win
+    path = path.gsub(/["&|;<>%!^\r\n\0]/, '')
 
     command = win ? "explorer.exe " : "open "
     command << (win ? "/select," : "-R ") unless dir
